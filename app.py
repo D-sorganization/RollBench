@@ -94,9 +94,14 @@ class Local(BaseHTTPRequestHandler):
             img = s.preview()
             return self.reply(img, "image/jpeg") if img else self.reply(b"", code=204)
         if path == "/guide":
-            return self.reply(
-                (ROOT / "docs" / "RollBench-Guide.pdf").read_bytes(), "application/pdf"
-            )
+            guide = ROOT / "docs" / "RollBench-Guide.pdf"
+            if not guide.exists():
+                return self.reply(
+                    b"Guide PDF is a release artifact and is not tracked in this checkout.",
+                    "text/plain; charset=utf-8",
+                    code=404,
+                )
+            return self.reply(guide.read_bytes(), "application/pdf")
         if path in ("/session.csv", "/session.json"):
             with s.lock:
                 shots = s.shots.copy()
