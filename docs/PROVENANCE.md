@@ -36,13 +36,16 @@ this public note or in the manifest below.
 
 ## Generated and binary artifacts
 
-The generated viewer `RollBench-Review.html` and the two guide PDFs
-(`docs/RollBench-Guide.pdf`, `docs/RollBench-Guide-external.pdf`) were
-part of the original archive and the first intake, but they are build
-outputs and release artifacts, so a follow-up commit removes them from
-git tracking. Their original bytes are recorded in the manifest above
-and preserved privately by the project owner for a future vetted release;
-they are not yet qualified for unqualified public release.
+The generated viewer `RollBench-Review.html` and `docs/RollBench-Guide.pdf`
+were part of the original archive and the first intake. The second guide,
+`docs/RollBench-Guide-external.pdf`, was supplied separately alongside the
+intake, not from the ZIP (manifest: `exact_separate_deliverable`); its
+bytes still match the first intake exactly. All three are build outputs
+or release artifacts, so a follow-up commit removes them from git
+tracking. Their original bytes are recorded in the manifest above and
+preserved privately by the project owner for a future vetted release;
+they are not yet qualified for unqualified public release, and none has
+been released yet.
 
 - Regenerate the viewer from tracked source with `python make_review.py`
   (it reads `panel.html` and writes `RollBench-Review.html` locally;
