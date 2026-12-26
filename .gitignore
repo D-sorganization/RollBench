@@ -1,0 +1,35 @@
+# Python / virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+
+# Private calibration, recordings, and local configs
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.raw
+*calibration*.json
+*calibration*.yaml
+*calibration*.yml
+*calibration*.npz
+data/private/
+local_config/
+.env
+.env.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
