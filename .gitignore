@@ -27,9 +27,20 @@ data/private/
 local_config/
 .env
 .env.*
-
 # OS / editor noise
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+# From RollBench-v0.1.zip
+*.pyc
+alignment.json
+videos/*
+!videos/README.txt
+session*.json
+session*.csv
+
+# Generated viewer and guide release artifacts (see docs/PROVENANCE.md)
+RollBench-Review.html
+docs/RollBench-Guide.pdf
+docs/RollBench-Guide-external.pdf

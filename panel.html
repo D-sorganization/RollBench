@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RollBench • Putting lab</title>
+    <style>
+      :root {
+        --ink: #152e30;
+        --green: #096456;
+        --muted: #546a6c;
+        --accent: #c2ed73;
+        --border: #d8e1dc;
+        --paper: #fff;
+        --teal: #128473;
+        --orange: #b85a17;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          15px/1.45 "Segoe UI",
+          system-ui,
+          sans-serif;
+        background: #f3f5f1;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header > div {
+        width: min(1220px, 95%);
+        margin: auto;
+      }
+      header {
+        background: var(--ink);
+        color: white;
+      }
+      header > div,
+      .row,
+      .tools,
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header > div {
+        min-height: 69px;
+      }
+      .name {
+        font-weight: 740;
+        font-size: 24px;
+        letter-spacing: -1px;
+      }
+      .name span {
+        color: var(--accent);
+      }
+      header small {
+        color: #b4ccca;
+      }
+      header svg {
+        width: 38px;
+        height: 38px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 26px;
+        letter-spacing: -0.7px;
+      }
+      h2 {
+        font-size: 17px;
+        letter-spacing: -0.25px;
+      }
+      h3,
+      th,
+      .cap {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      small,
+      .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .push {
+        margin-left: auto;
+      }
+      .tools {
+        padding: 19px 0;
+        gap: 8px;
+      }
+      button,
+      select,
+      input,
+      .btn {
+        font: inherit;
+        font-size: 14px;
+        color: var(--ink);
+        background: white;
+        border: 1px solid #bccbc6;
+        padding: 8px 12px;
+        border-radius: 7px;
+        min-height: 36px;
+      }
+      button,
+      .btn {
+        cursor: pointer;
+        font-weight: 600;
+        display: inline-block;
+        text-decoration: none;
+      }
+      button:hover,
+      .btn:hover,
+      tbody tr:hover {
+        background: #e2eee6;
+      }
+      button.primary,
+      .primary {
+        background: var(--green);
+        color: white;
+        border-color: var(--green);
+      }
+      button.primary:hover {
+        background: #18463e;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      .btn:focus-visible {
+        outline: 3px solid #f8bf39;
+      }
+      input[type="number"] {
+        width: 86px;
+      }
+      input[type="checkbox"] {
+        min-height: 0;
+      }
+      input[type="range"] {
+        padding: 0;
+        width: 110px;
+        accent-color: var(--green);
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        overflow: hidden;
+        min-width: 0;
+      }
+      .title {
+        padding: 15px 19px;
+        justify-content: space-between;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(355px, 1fr);
+        gap: 15px;
+        margin-bottom: 15px;
+      }
+      .pane {
+        padding: 17px 19px;
+      }
+      .pill {
+        font-size: 12px;
+        font-weight: 650;
+        padding: 4px 10px;
+        border-radius: 30px;
+        background: #e0eee5;
+        color: var(--green);
+        display: inline-block;
+      }
+      .grey {
+        background: #edf0f1;
+        color: var(--muted);
+      }
+      .warm {
+        background: #fff0d8;
+        color: #874715;
+      }
+      #feed {
+        background: #1a3530;
+        position: relative;
+        min-height: 210px;
+        display: grid;
+        place-items: center;
+      }
+      #view {
+        width: 100%;
+        display: block;
+        max-height: none;
+      }
+      #hint {
+        position: absolute;
+        bottom: 1px;
+        left: 24%;
+        right: 24%;
+        pointer-events: none;
+        text-align: center;
+        background: #102e29e6;
+        color: white;
+        padding: 7px;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+      #note {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      #tech,
+      #quality {
+        font-size: 12px;
+        overflow-wrap: anywhere;
+        margin-top: 5px;
+        color: var(--muted);
+      }
+      .summary {
+        padding: 13px 18px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+      }
+      .tile {
+        padding: 11px 18px;
+        border-top: 1px solid var(--border);
+      }
+      .tile:nth-child(even) {
+        border-left: 1px solid var(--border);
+      }
+      .value {
+        font-size: 26px;
+        font-weight: 650;
+        letter-spacing: -0.6px;
+        line-height: 1.25;
+      }
+      .hero .value {
+        font-size: clamp(29px, 3.1vw, 45px);
+        font-weight: 680;
+        color: #103d37;
+        letter-spacing: -1.2px;
+      }
+      .hero {
+        background: #eff6ef;
+        padding-block: 16px;
+      }
+      .value small {
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .tile .cap {
+        margin-bottom: 4px;
+      }
+      #clubnote {
+        padding: 10px 18px;
+        border-top: 1px solid var(--border);
+      }
+      .message {
+        padding: 12px 14px;
+        background: #fff1ce;
+        border-radius: 9px;
+        color: #804011;
+        margin-bottom: 12px;
+      }
+      .line {
+        border-top: 1px solid var(--border);
+      }
+      .body {
+        padding: 0 18px 15px;
+      }
+      .link {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .spacer {
+        height: 12px;
+      }
+      .graph {
+        width: 100%;
+        display: block;
+      }
+      .key {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        display: inline-block;
+        margin-right: 5px;
+      }
+      .controls {
+        margin-bottom: 16px;
+      }
+      .controls label {
+        display: flex;
+        gap: 4px;
+        flex-direction: column;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .controls .row {
+        align-items: end;
+      }
+      table {
+        width: 100%;
+        white-space: nowrap;
+        border-collapse: collapse;
+        text-align: right;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        border-top: 1px solid var(--border);
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      th {
+        font-size: 10px;
+      }
+      tbody tr {
+        cursor: pointer;
+      }
+      tr.sel {
+        background: #e7f3e8;
+      }
+      #scatter {
+        display: block;
+        width: 100%;
+      }
+      footer {
+        padding: 18px 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .flag {
+        color: var(--orange);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 880px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        header small {
+          display: none;
+        }
+        .tools .push {
+          margin-left: 0;
+        }
+        .tile {
+          padding-inline: 13px;
+        }
+        .tools {
+          padding-block: 12px;
+        }
+        h1 {
+          width: 100%;
+        }
+        .title {
+          padding: 13px;
+        }
+        .pane {
+          padding: 12px;
+        }
+        .value {
+          font-size: 23px;
+        }
+        #feed {
+          min-height: 100px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle
+            cx="21"
+            cy="21"
+            r="18"
+            fill="none"
+            stroke="#c2ed73"
+            stroke-width="2"
+          />
+          <circle cx="14" cy="21" r="6" fill="#c2ed73" />
+          <path
+            d="M23 21h14m-8-6 8 6-8 6"
+            stroke="white"
+            fill="none"
+            stroke-width="2.4"
+          />
+        </svg>
+        <div class="name">Roll<span>Bench</span></div>
+        <small>Putting analysis &nbsp; / &nbsp; v0.1</small
+        ><span class="push pill" id="status">Local session</span>
+      </div>
+    </header>
+    <main>
+      <div class="tools">
+        <h1 id="heading">Putting session</h1>
+        <div class="push"></div>
+        <div class="row" id="sources">
+          <button id="demo">Run demo</button
+          ><button class="primary" id="cam">USB camera</button
+          ><button id="clip">Video file</button><button id="stop">Stop</button>
+        </div>
+        <div id="importer" hidden>
+          <label class="btn"
+            >Open session JSON<input
+              type="file"
+              id="import"
+              accept=".json"
+              hidden
+          /></label>
+        </div>
+      </div>
+      <div class="message" id="err" role="alert" hidden></div>
+      <section id="setup" class="card pane controls" hidden>
+        <div class="row" id="live">
+          <label
+            >Camera index<input
+              id="idx"
+              type="number"
+              min="0"
+              max="24"
+              value="0"
+          /></label>
+          <label
+            >ELP AR0234 preset<select id="mode">
+              <option value="720p200">1280 × 720 · 200 fps</option>
+              <option value="1200p120">1920 × 1200 · 120 fps</option>
+              <option value="1080p120">1920 × 1080 · 120 fps</option>
+              <option value="720p120">1280 × 720 · 120 fps</option>
+              <option value="720p60">1280 × 720 · 60 fps</option>
+              <option value="vga200">640 × 480 · 200 fps</option>
+              <option value="default">Driver default</option>
+            </select></label
+          >
+          <label
+            >Format<select id="fmt">
+              <option>MJPG</option>
+              <option>YUY2</option>
+            </select></label
+          >
+          <label
+            >Exposure request<select id="ev">
+              <option value="keep">Keep driver setting</option>
+              <option>-9</option>
+              <option>-10</option>
+              <option>-11</option>
+              <option>-12</option>
+            </select></label
+          >
+          <button id="open" class="primary">Start camera</button>
+        </div>
+        <div class="row" id="file" hidden>
+          <label>Clip in the videos folder<select id="files"></select></label
+          ><button id="refresh">Refresh</button
+          ><label
+            >Capture fps (0 uses file)<input
+              type="number"
+              id="fps"
+              value="0" /></label
+          ><button id="replay" class="primary">Open clip</button
+          ><small>First frame pauses for alignment. Reopen to replay.</small>
+        </div>
+        <div id="align" hidden>
+          <div class="spacer"></div>
+          <div class="row line" style="padding-top: 12px">
+            <label
+              >Lens height, mm<input
+                id="height"
+                type="number"
+                value="1950" /></label
+            ><label
+              >Dot height, mm<input id="dot" type="number" value="25" /></label
+            ><label
+              >Dot spacing, mm<input id="base" type="number" value="80"
+            /></label>
+            <button id="mark">Align 8 points</button
+            ><button id="undo" hidden>Undo</button
+            ><button id="save" class="primary" hidden>Apply</button
+            ><button id="restore">Use saved alignment</button
+            ><button id="zero">Set face zero</button>
+            <label
+              >White threshold <output id="val">175</output
+              ><input
+                type="range"
+                min="35"
+                max="250"
+                id="threshold"
+                value="175"
+            /></label>
+          </div>
+          <small
+            >Align on the mat surface. Use saved geometry only if camera, zoom,
+            crop and mat have stayed fixed. Square the face against a block
+            before setting zero.</small
+          >
+        </div>
+      </section>
+      <div class="grid">
+        <section class="card">
+          <div class="title">
+            <h2 id="feedtitle">Overhead view</h2>
+            <span id="phase" class="pill">Starting</span>
+          </div>
+          <div id="feed">
+            <canvas id="view" width="960" height="540"></canvas>
+            <div id="hint" hidden></div>
+          </div>
+          <div class="summary">
+            <div id="note"></div>
+            <div id="tech"></div>
+            <div id="quality"></div>
+            <div id="bench" class="small" style="font-weight: 600"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="title">
+            <h2 id="shot">Last putt</h2>
+            <span id="type" class="pill grey">No data</span>
+          </div>
+          <div id="numbers" class="split"></div>
+          <div class="small" id="clubnote"></div>
+          <div id="fit" class="small" style="padding: 2px 18px 14px"></div>
+        </section>
+      </div>
+      <section class="card pane controls" id="bridge" hidden>
+        <div class="row">
+          <h2>GSPro Open Connect</h2>
+          <span class="pill grey" id="club"></span>
+          <div class="push"></div>
+          <button id="connect">Connect</button
+          ><button id="arm">Arm next putt</button
+          ><button id="send" class="primary">Send last live putt</button>
+        </div>
+        <div class="row" style="margin-top: 9px">
+          <small id="gsnote"></small
+          ><label class="push" style="flex-direction: row"
+            ><input type="checkbox" id="invert" />Reverse HLA sign for
+            GSPro</label
+          >
+        </div>
+      </section>
+      <div class="grid">
+        <section class="card">
+          <div class="title">
+            <h2>Stroke trace</h2>
+            <select id="plot">
+              <option value="xy">Overhead path</option>
+              <option value="angle">Face rotation</option>
+              <option value="speed">Ball travel</option>
+            </select>
+          </div>
+          <div class="body">
+            <canvas class="graph" id="trace" width="1200" height="400"></canvas>
+            <div class="small" id="legend"></div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="title">
+            <h2>Start direction</h2>
+            <span class="cap">10 ft projection</span>
+          </div>
+          <div class="body">
+            <canvas id="scatter" width="850" height="340"></canvas>
+            <div class="small" id="consistency"></div>
+          </div>
+        </section>
+      </div>
+      <section class="card">
+        <div class="title">
+          <h2>Session log</h2>
+          <button id="latest">Latest putt</button
+          ><a
+            class="btn push"
+            download="rollbench.csv"
+            id="csv"
+            href="/session.csv"
+            >CSV ↓</a
+          ><a
+            class="btn"
+            download="rollbench.json"
+            id="json"
+            href="/session.json"
+            >Full JSON ↓</a
+          >
+        </div>
+        <div style="overflow: auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Putt</th>
+                <th>Source</th>
+                <th>mph</th>
+                <th>Start °</th>
+                <th>Face °</th>
+                <th>Path °</th>
+                <th>Face − path °</th>
+                <th>Tempo</th>
+                <th>Frames</th>
+                <th>Fit RMS, mm</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        Positive angles point right when looking down the target line. Face and
+        path are planar estimates. The projection assumes a straight line
+        without break. Export before closing the application.
+      </footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        show = (id, on) => ($(id).hidden = !on),
+        put = (id, s) => ($(id).textContent = s);
+      const offline = window.SNAPSHOT || null;
+      let st = {},
+        shots = [],
+        choice = null,
+        clicks = null,
+        img = new Image(),
+        lastError = "",
+        alignSource = "",
+        lastSrc = "";
+      const marks = [
+        "1 · Back left (−300, −200)",
+        "2 · Target left (+600, −200)",
+        "3 · Target right (+600, +200)",
+        "4 · Back right (−300, +200)",
+        "5 · Left midpoint (+150, −200)",
+        "6 · Right midpoint (+150, +200)",
+        "7 · Ball start (0, 0)",
+        "8 · Line check (+400, 0)",
+      ];
+      function error(s) {
+        put("err", s);
+        show("err", !!s);
+      }
+      async function act(op, extra = {}) {
+        error("");
+        try {
+          let r = await fetch("/control", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Session": "__NONCE__",
+            },
+            body: JSON.stringify({ op, ...extra }),
+          });
+          let x = await r.json();
+          if (x.error) throw Error(x.error);
+          return true;
+        } catch (e) {
+          error(e.message);
+          return false;
+        }
+      }
+      function start(source, extra = {}) {
+        choice = null;
+        clicks = null;
+        hint();
+        lastError = "";
+        return act("start", { source, ...extra });
+      }
+      function setup(which) {
+        show("setup", true);
+        show("live", which === "camera");
+        show("file", which === "file");
+        alignSource = which;
+        show("align", st.source === which);
+      }
+      $("cam").onclick = () => setup("camera");
+      $("clip").onclick = () => {
+        setup("file");
+        files();
+      };
+      async function files() {
+        let f = await (await fetch("/clips")).json();
+        $("files").replaceChildren(...f.map((n) => new Option(n, n)));
+        if (!f.length) $("files").add(new Option("No clips found", ""));
+        $("replay").disabled = !f.length;
+      }
+      $("refresh").onclick = files;
+      $("demo").onclick = () => {
+        show("setup", false);
+        start("demo");
+      };
+      $("stop").onclick = () => {
+        show("setup", false);
+        start("idle");
+      };
+      $("open").onclick = () =>
+        start("camera", {
+          index: +$("idx").value,
+          mode: $("mode").value,
+          fmt: $("fmt").value,
+          exposure: $("ev").value,
+        });
+      $("replay").onclick = () =>
+        start("file", { name: $("files").value, fps: +$("fps").value });
+      $("threshold").oninput = (e) => put("val", e.target.value);
+      $("threshold").onchange = (e) => act("level", { value: +e.target.value });
+      $("zero").onclick = () => act("zero");
+      $("restore").onclick = async () => {
+        if (await act("calibrate", { reuse: true })) {
+          clicks = null;
+          hint();
+        }
+      };
+      $("mark").onclick = () => {
+        if (!clicks && st.auto) act("auto", { value: false });
+        clicks = clicks ? null : [];
+        hint();
+      };
+      $("undo").onclick = () => {
+        clicks.pop();
+        hint();
+      };
+      $("save").onclick = async () => {
+        if (
+          await act("calibrate", {
+            clicks,
+            height: +$("height").value,
+            dot_height: +$("dot").value,
+            baseline: +$("base").value,
+          })
+        ) {
+          clicks = null;
+          hint();
+        }
+      };
+      function hint() {
+        show("hint", !!clicks);
+        show("undo", !!clicks);
+        show("save", clicks?.length === 8);
+        put("mark", clicks ? "Cancel" : "Align 8 points");
+        $("view").style.cursor = clicks ? "crosshair" : "default";
+        if (clicks)
+          put(
+            "hint",
+            marks[clicks.length] || "Review the eight points and press Apply",
+          );
+        paint();
+      }
+      $("view").onclick = (e) => {
+        if (!clicks || !st.size || clicks.length >= 8) return;
+        let r = e.target.getBoundingClientRect();
+        clicks.push([
+          ((e.clientX - r.left) / r.width) * st.size[0],
+          ((e.clientY - r.top) / r.height) * st.size[1],
+        ]);
+        hint();
+      };
+      $("connect").onclick = () =>
+        act(st.gs.connected ? "disconnect" : "connect");
+      $("send").onclick = () => act("send", { id: st.candidate });
+      $("arm").onclick = () => act("auto", { value: !st.auto });
+      $("invert").onchange = (e) => act("invert", { value: e.target.checked });
+      $("latest").onclick = () => {
+        choice = null;
+        render();
+      };
+      $("plot").onchange = () => render();
+      function paint() {
+        let c = $("view"),
+          g = c.getContext("2d");
+        if (!img.naturalWidth || !st.size) {
+          g.clearRect(0, 0, c.width, c.height);
+          return;
+        }
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        g.drawImage(img, 0, 0);
+        if (clicks)
+          clicks.forEach(([x, y], i) => {
+            x *= c.width / st.size[0];
+            y *= c.height / st.size[1];
+            g.fillStyle = "#fcdd66";
+            g.beginPath();
+            g.arc(x, y, 5, 0, 7);
+            g.fill();
+            g.font = "bold 20px sans-serif";
+            g.fillText(i + 1, x + 7, y + 12);
+          });
+      }
+      img.onload = paint;
+      async function frame() {
+        if (!document.hidden && st.size && img.complete) {
+          img.src = "/frame?" + Date.now();
+        }
+        setTimeout(frame, 95);
+      }
+      function status() {
+        let live = st.source === "camera",
+          clip = st.source === "file",
+          demo = st.source === "demo";
+        put(
+          "status",
+          offline
+            ? "Offline viewer"
+            : demo
+              ? "Demo · no transmission"
+              : live
+                ? "USB camera"
+                : clip
+                  ? "Video review"
+                  : "Stopped",
+        );
+        put(
+          "feedtitle",
+          offline
+            ? "Synthetic test view"
+            : demo
+              ? "Synthetic camera"
+              : clip
+                ? "Video review"
+                : "Overhead view",
+        );
+        put(
+          "phase",
+          offline
+            ? "Recorded"
+            : st.ended
+              ? st.error
+                ? "Stopped"
+                : "Complete"
+              : st.source === "idle"
+                ? "Idle"
+                : st.phase,
+        );
+        put(
+          "note",
+          offline
+            ? "Sample frame from a controlled test. Imported sessions update the charts below."
+            : demo && st.ended
+              ? "Demo complete. Select USB camera for live analysis."
+              : st.source === "idle"
+                ? "Capture stopped."
+                : st.note,
+        );
+        put(
+          "tech",
+          st.size
+            ? [
+                st.size.join(" × "),
+                st.info,
+                st.fps.toFixed(1) + " fps " + (live ? "received" : "timeline"),
+              ].join("  ·  ")
+            : "",
+        );
+        put(
+          "quality",
+          st.check != null
+            ? "Check " +
+                st.check.toFixed(1) +
+                " mm  ·  " +
+                st.scale.toFixed(2) +
+                " px/mm  ·  " +
+                (live
+                  ? "Interval SD " +
+                    st.jitter.toFixed(2) +
+                    " ms  ·  " +
+                    st.drops +
+                    " queue drops  ·  " +
+                    st.balls +
+                    " ball  ·  " +
+                    (st.dots ? "dots seen" : "no dots") +
+                    "  ·  zero " +
+                    (st.zero == null ? "unset" : st.zero.toFixed(2) + "°")
+                  : "Ball and marker analysis")
+            : "",
+        );
+        put(
+          "bench",
+          live && st.yaw != null
+            ? "Live face · " +
+                sign(st.yaw) +
+                "°  ·  SD " +
+                num(st.yaw_sd) +
+                "° over 0.4 s"
+            : "",
+        );
+        if (st.error && st.error !== lastError) error(st.error);
+        lastError = st.error;
+        if (offline) return;
+        if (lastSrc !== st.source) {
+          if ((live || clip) && $("setup").hidden) setup(st.source);
+          lastSrc = st.source;
+          paint();
+        }
+        show("align", !!st.size && (live || clip) && alignSource === st.source);
+        $("restore").disabled = !st.saved;
+        show("zero", live);
+        show("bridge", live);
+        put("connect", st.gs.connected ? "Disconnect" : "Connect");
+        put(
+          "club",
+          st.gs.connected ? st.gs.club || "Waiting for club" : "Offline",
+        );
+        put("gsnote", st.gs.note);
+        $("arm").disabled = !st.allowed || st.gs.pending || !!clicks;
+        $("send").disabled =
+          !st.allowed ||
+          st.gs.pending ||
+          !st.candidate ||
+          choice !== null ||
+          !!clicks;
+        put("arm", st.auto ? "Cancel next send" : "Arm next putt");
+        $("arm").className = st.auto ? "warm" : "";
+        $("invert").checked = st.invert;
+      }
+      async function poll() {
+        try {
+          let s = await (await fetch("/state")).json();
+          st = s;
+          status();
+          if (s.count !== shots.length) {
+            shots = await (await fetch("/session.json")).json();
+            render();
+          }
+        } catch (e) {
+          error(
+            "Local server unavailable. Keep the RollBench window open. " +
+              e.message,
+          );
+        }
+        setTimeout(poll, 300);
+      }
+      const num = (x, n = 2) => (Number.isFinite(x) ? x.toFixed(n) : "—"),
+        sign = (x, n = 2) =>
+          Number.isFinite(x) ? (x > 0 ? "+" : "") + x.toFixed(n) : "—";
+      const names = { demo: "Synthetic", camera: "Live", file: "Video" };
+      function render() {
+        let a = shots[choice ?? shots.length - 1] || {};
+        put(
+          "shot",
+          a.idx ? "Putt " + String(a.idx).padStart(2, "0") : "Last putt",
+        );
+        put("type", names[a.source] || "Waiting");
+        let metrics = [
+          ["Ball speed", num(a.mph), "mph", num(a.mps) + " m/s"],
+          [
+            "Start angle",
+            sign(a.hla),
+            "°",
+            sign(a.offset_10ft, 1) + " in at 10 ft",
+          ],
+          ["Face", sign(a.face), "°", "Address " + sign(a.address) + "°"],
+          [
+            "Head path",
+            sign(a.path),
+            "°",
+            "Face − path " + sign(a.face_path) + "°",
+          ],
+          [
+            "Head speed",
+            num(a.head_mps),
+            "m/s",
+            num(a.back_mm, 0) + " mm back",
+          ],
+          [
+            "Tempo",
+            num(a.tempo),
+            " : 1",
+            num(a.back_ms, 0) + " / " + num(a.forward_ms, 0) + " ms",
+          ],
+        ];
+        $("numbers").innerHTML = metrics
+          .map(
+            ([k, v, u, sub], i) =>
+              '<div class="tile ' +
+              (i < 2 ? "hero" : "") +
+              '"><div class="cap">' +
+              k +
+              '</div><div class="value">' +
+              v +
+              " <small>" +
+              u +
+              "</small></div><small>" +
+              sub +
+              "</small></div>",
+          )
+          .join("");
+        put(
+          "clubnote",
+          a.idx
+            ? a.club_note +
+                " · " +
+                a.frames +
+                " ball frames · " +
+                num(a.span_mm, 0) +
+                " mm fitted"
+            : "Waiting for a measured putt.",
+        );
+        put(
+          "fit",
+          a.idx
+            ? "Fit residuals · " +
+                num(a.line_rms) +
+                " mm across line, " +
+                num(a.speed_rms) +
+                " mm along line. " +
+                (a.gap_ms != null
+                  ? "Last head sample " +
+                    num(a.gap_ms, 1) +
+                    " ms before estimated contact."
+                  : "")
+            : "",
+        );
+        $("rows").replaceChildren();
+        shots.forEach((r, i) => {
+          let tr = document.createElement("tr");
+          if (a === r) tr.className = "sel";
+          for (let v of [
+            r.idx,
+            names[r.source],
+            num(r.mph),
+            sign(r.hla),
+            sign(r.face),
+            sign(r.path),
+            sign(r.face_path),
+            num(r.tempo),
+            r.frames,
+            num(r.line_rms),
+          ]) {
+            let td = document.createElement("td");
+            td.textContent = v;
+            tr.append(td);
+          }
+          tr.onclick = () => {
+            choice = i;
+            render();
+          };
+          $("rows").prepend(tr);
+        });
+        plot(a);
+        summary(
+          shots.filter((x) => x.source === a.source),
+          a,
+        );
+      }
+      function plot(a) {
+        const c = $("trace"),
+          g = c.getContext("2d"),
+          w = c.width,
+          h = c.height,
+          kind = $("plot").value;
+        g.clearRect(0, 0, w, h);
+        let b = a.ball || [],
+          p = a.club || [],
+          o = a.origin || [0, 0],
+          lines = [],
+          xl,
+          yl,
+          label,
+          up = false;
+        if (kind === "xy") {
+          lines = [
+            p.map((v) => [v[1] - o[0], v[2] - o[1]]),
+            [[0, 0], ...b.map((v) => [v[1] - o[0], v[2] - o[1]])],
+          ];
+          xl = [-320, 520];
+          yl = [-30, 30];
+          label =
+            "Head midpoint (green) and ball (orange). Axes in mm. Right is down. Lateral scale enlarged.";
+        } else if (kind === "angle") {
+          lines = [a.zero == null ? [] : p.map((v) => [v[0], v[3] - a.zero])];
+          xl = [-1100, 200];
+          yl = [-12, 12];
+          up = true;
+          label =
+            "Face angle in degrees vs time in ms. Zero time estimates first ball movement. Requires face zero.";
+        } else {
+          lines = [
+            [],
+            b.map((v) => [v[0], Math.hypot(v[1] - o[0], v[2] - o[1])]),
+          ];
+          xl = [0, Math.max(200, 100 * Math.ceil((b.at(-1)?.[0] || 0) / 100))];
+          yl = [0, 550];
+          up = true;
+          label =
+            "Ball travel in mm vs time in ms from estimated first movement.";
+        }
+        if (kind !== "speed") {
+          let m = Math.max(
+            yl[1],
+            ...lines
+              .flat()
+              .filter((v) => v[0] >= xl[0] && v[0] <= xl[1])
+              .map((v) => Math.abs(v[1])),
+          );
+          yl = [-Math.ceil(m), Math.ceil(m)];
+        }
+        let X = (x) => 88 + ((x - xl[0]) / (xl[1] - xl[0])) * (w - 140),
+          Y = (y) =>
+            26 + ((up ? yl[1] - y : y - yl[0]) / (yl[1] - yl[0])) * (h - 94);
+        function line(x1, y1, x2, y2, color, width) {
+          g.beginPath();
+          g.strokeStyle = color;
+          g.lineWidth = width;
+          g.moveTo(x1, y1);
+          g.lineTo(x2, y2);
+          g.stroke();
+        }
+        g.font = "23px Segoe UI, sans-serif";
+        g.fillStyle = "#526b68";
+        g.textAlign = "center";
+        for (let i = 0; i <= 6; i++) {
+          let x = xl[0] + (i / 6) * (xl[1] - xl[0]);
+          line(X(x), 26, X(x), h - 68, "#dde6e1", 2);
+          g.fillText(Math.round(x), X(x), h - 22);
+        }
+        g.textAlign = "right";
+        for (let i = 0; i <= 4; i++) {
+          let y = yl[0] + (i / 4) * (yl[1] - yl[0]);
+          line(88, Y(y), w - 52, Y(y), "#dce6df", 2);
+          g.fillText(Math.round(y), 72, Y(y) + 7);
+        }
+        line(X(0), 26, X(0), h - 68, "#81988d", 2);
+        line(88, Y(0), w - 52, Y(0), "#81988d", 2);
+        lines.forEach((pts, i) => {
+          let color = i ? "#c76b27" : "#008272";
+          g.beginPath();
+          g.strokeStyle = color;
+          g.lineWidth = 4;
+          pts
+            .filter((v) => v[0] >= xl[0] && v[0] <= xl[1])
+            .forEach((v) => g.lineTo(X(v[0]), Y(v[1])));
+          g.stroke();
+          if (i)
+            for (let [x, y] of pts) {
+              g.fillStyle = color;
+              g.beginPath();
+              g.arc(X(x), Y(y), 5, 0, 7);
+              g.fill();
+            }
+        });
+        put("legend", label);
+      }
+      function summary(rows, a) {
+        let g = $("scatter").getContext("2d");
+        g.clearRect(0, 0, 850, 340);
+        let max = Math.max(
+            4,
+            ...rows.map((r) => Math.ceil(Math.abs(r.offset_10ft) * 1.2)),
+          ),
+          X = (x) => 425 + (365 * x) / max;
+        g.font = "24px Segoe UI, sans-serif";
+        g.textAlign = "center";
+        g.fillStyle = "#e4efe8";
+        g.fillRect(X(-1), 15, X(1) - X(-1), 245);
+        for (let v of [-max, -max / 2, 0, max / 2, max]) {
+          g.fillStyle = v ? "#c9d9d0" : "#789989";
+          g.fillRect(X(v), 15, 2, 245);
+          g.fillStyle = "#496360";
+          g.fillText(v + "″", X(v), 302);
+        }
+        rows.slice(-10).forEach((s, i) => {
+          g.fillStyle = s === a ? "#bd5a1c" : "#118472";
+          g.beginPath();
+          g.arc(
+            X(s.offset_10ft),
+            135 + 21 * (i - Math.min(9, rows.length - 1) / 2),
+            s === a ? 12 : 9,
+            0,
+            7,
+          );
+          g.fill();
+        });
+        let vals = rows.map((r) => r.hla),
+          n = vals.length,
+          mean = vals.reduce((x, y) => x + y, 0) / n,
+          sd =
+            n < 2
+              ? null
+              : Math.sqrt(
+                  vals.reduce((x, y) => x + (y - mean) ** 2, 0) / (n - 1),
+                );
+        put(
+          "consistency",
+          n
+            ? names[a.source] +
+                " · " +
+                n +
+                " putt" +
+                (n === 1 ? "" : "s") +
+                " · mean " +
+                sign(mean) +
+                "° · SD " +
+                num(sd) +
+                "°. Last 10 shown. Shading marks ±1 inch."
+            : "Waiting for the first putt.",
+        );
+      }
+      if (offline) {
+        show("sources", false);
+        show("importer", true);
+        show("csv", false);
+        show("json", false);
+        put("heading", "Stroke review");
+        st = offline.state;
+        shots = offline.shots;
+        img.src = offline.image;
+        status();
+        render();
+        $("import").onchange = async (e) => {
+          try {
+            let rows = JSON.parse(await e.target.files[0].text());
+            if (
+              !Array.isArray(rows) ||
+              !rows.length ||
+              !rows.every(
+                (r) =>
+                  Array.isArray(r.ball) &&
+                  Array.isArray(r.club) &&
+                  Number.isFinite(r.hla) &&
+                  Number.isFinite(r.offset_10ft),
+              )
+            )
+              throw Error("Select an exported RollBench JSON session.");
+            shots = rows;
+            choice = null;
+            render();
+            error("");
+            show("feed", false);
+            put("feedtitle", "Imported session");
+            put(
+              "note",
+              "Showing exported metrics and traces. Camera images are not stored.",
+            );
+            put("tech", "");
+            put("quality", "");
+          } catch (e) {
+            error(e.message);
+          }
+        };
+      } else {
+        render();
+        poll();
+        frame();
+      }
+    </script>
+  </body>
+</html>
