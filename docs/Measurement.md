@@ -57,7 +57,7 @@ CSV uses one row per accepted trial. JSON adds the raw time series of detected c
 
 ## Validation and evolution
 
-Use page 4 of the guide. Host monotonic timestamps are taken after camera delivery, not at sensor exposure. The camera diagnostic reports arrival cadence and exact repeated subsamples. It cannot detect every skipped or duplicated exposure. A driver may buffer frames even with zero application queue drops. Check timing against an independent source. A 2 m/s ball covers the 240 mm gate span in 120 ms. A 1 ms net timing error contributes about 0.83% speed error. A second camera can check this only when its true frame rate and timing are known.
+Host monotonic timestamps are taken after camera delivery, not at sensor exposure. The camera diagnostic reports arrival cadence and exact repeated subsamples. It cannot detect every skipped or duplicated exposure. A driver may buffer frames even with zero application queue drops. Check timing against an independent source. A 2 m/s ball covers the 240 mm gate span in 120 ms. A 1 ms net timing error contributes about 0.83% speed error. A second camera can check this only when its true frame rate and timing are known.
 
 Keep the mat direction fixture independent of the registration marks. Repeat tests at different positions and after reinstallation. Use the same known speed or angle within each comparison group. Record missed detections and false shots separately because the export contains only accepted strokes. Never use the face of a freely moving hand-held putter as direction ground truth. Static marker placement validates the stationary measurement only. A dynamic reference requires a constrained carriage or independent synchronized instrument.
 

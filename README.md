@@ -5,7 +5,7 @@ A home putting monitor for a single overhead USB camera. It measures initial bal
 ## Get a result now
 
 - Generate the standalone viewer with `python make_review.py`, then open the generated **RollBench-Review.html** in a browser to inspect six synthetic putts. Click any row and switch the plot among overhead path, face rotation and ball travel. The same generated file opens your exported sessions without an internet connection. The generated HTML is a build output and is not tracked in git.
-- Start with the printed guide, a release artifact that is not tracked in git and has not been released yet (see docs/PROVENANCE.md). Page 2 has the mat dimensions. Print page 5 at actual size for the marker strips.
+- The printed guide is a release artifact: it is not tracked in git and has not been released yet (see docs/PROVENANCE.md), so this checkout does not contain printable marker strips. Lay out the marks from the millimetre coordinates in `rollbench/vision.py` (`MARKS`) instead.
 - Extract this folder to a writable location on a Windows PC. Install 64-bit [Python 3.12 or 3.11](https://www.python.org/downloads/windows/) with the Python launcher. Double-click **Start-RollBench.cmd**. The first run needs internet for the two Python packages. The launcher uses a local virtual environment and opens the dashboard in your browser. Leave the console open while measuring.
 - The startup demo measures rendered frames through the real detector. Expect approximately 4.25 mph at +1.30°. Demo and video shots are blocked from GSPro. The dedicated **Check-ELP.cmd** compares camera modes after first installation. Close other camera clients and stop capture first.
 - Select **USB camera** and the ELP camera index. Start with MJPG at 1280 × 720 and 200 fps. Use a direct USB 3 connection. Check actual size and arrival rate. A driver can ignore any preset. Try YUY2, 1200p120, a lower rate, or Driver default if capture fails.
@@ -13,7 +13,7 @@ A home putting monitor for a single overhead USB camera. It measures initial bal
 
 ## First putt
 
-1. Lay out the eight marks. Use a straightedge or taut line to establish the target. The coordinates are in the guide and in rollbench/vision.py. Put mark 7 at the starting ball center. With the ball removed, enter height and marker dimensions, select **Align 8 points**, click in numbered order and press **Apply**. The camera can be rotated. Left and right always refer to looking toward the target.
+1. Lay out the eight marks. Use a straightedge or taut line to establish the target. The coordinates are in rollbench/vision.py (`MARKS`). Put mark 7 at the starting ball center. With the ball removed, enter height and marker dimensions, select **Align 8 points**, click in numbered order and press **Apply**. The camera can be rotated. Left and right always refer to looking toward the target.
 2. Aim for a check error of 2 mm or less. A 5 mm error is the software limit. Recheck if the camera, mat, lens rings or video mode change. The last live geometry is saved as alignment.json, without a face zero. Restore only with an unchanged setup. The visual readout shows the largest of the two held-out point errors.
 3. Start without markers. Put a white ball near the origin. Look for a yellow cross and **Ready** after at least 0.35 s. Adjust threshold to separate the white ball from its surroundings. Stroke through mark 8 and inspect the trace. A dark club head reduces merging with the ball. An invalid track is rejected. A desk lamp changing brightness can cause false detections.
 4. Mount two 12 mm white dots on matte dark backing, preferably 80–100 mm apart. The line between their centers should be parallel to the face at the same height above the mat. Keep both visible, symmetrically placed about the intended strike location and within about 45 mm behind the face if possible. Enter actual dimensions before aligning. A cyan line joins the detected centers. Calibrate against a machinist's square and press **Set face zero**. Verify the live readout at known angles. Re-zero after moving the markers or changing alignment.
@@ -33,7 +33,7 @@ Place your own constant-rate, uncut, fixed-view clips in videos. Choose **Video 
 
 ## Engineering and validation
 
-See **docs/Measurement.md** and the guide. From the extracted directory, after the first run, these PowerShell commands check the software and compare real data. Replace the sample path with your local export.
+See **docs/Measurement.md**. From the extracted directory, after the first run, these PowerShell commands check the software and compare real data. Replace the sample path with your local export.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m unittest discover -v

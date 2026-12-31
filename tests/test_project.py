@@ -1,7 +1,9 @@
+import http.client
 import json
 import math
 import socket
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -10,7 +12,7 @@ from unittest.mock import patch
 import cv2
 import numpy as np
 
-from app import export_csv
+from app import export_csv, serve
 from rollbench import demo, gspro, session
 from rollbench.measure import Tracker, measure
 from rollbench.vision import Detector, Geometry
@@ -169,7 +171,53 @@ class Tracking(unittest.TestCase):
                 s.action({"op": "connect"})
 
 
+class RepositoryIntake(unittest.TestCase):
+    def test_license_keeps_main_and_archive_copyright_notices(self):
+        text = (
+            Path(__file__)
+            .resolve()
+            .parent.parent.joinpath("LICENSE")
+            .read_text(encoding="utf-8")
+        )
+        self.assertIn("Copyright (c) 2026 D-sorganization", text)
+        self.assertIn("Copyright (c) 2026 RollBench contributors", text)
+
+    def test_panel_has_no_dead_guide_link(self):
+        panel = (
+            Path(__file__)
+            .resolve()
+            .parent.parent.joinpath("panel.html")
+            .read_text(encoding="utf-8")
+        )
+        self.assertNotIn('href="/guide"', panel)
+
+
 class Interface(unittest.TestCase):
+    def test_guide_returns_404_when_guide_pdf_absent(self):
+        guide = (
+            Path(__file__)
+            .resolve()
+            .parent.parent.joinpath("docs", "RollBench-Guide.pdf")
+        )
+        self.assertFalse(guide.exists())
+        server = serve(object())
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            conn = http.client.HTTPConnection(
+                "127.0.0.1", server.server_port, timeout=5
+            )
+            conn.request("GET", "/guide", headers={"Host": server.host})
+            response = conn.getresponse()
+            body = response.read()
+            conn.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=5)
+        self.assertEqual(response.status, 404)
+        self.assertIn(b"not tracked in this checkout", body)
+
     def test_stream(self):
         s = gspro.Stream()
         self.assertEqual(list(s.feed(b'{"Co')), [])
